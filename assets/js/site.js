@@ -51,7 +51,15 @@ if (T) {
   whenNear($("#hero-field"), () => import("./hero.js").then((m) => m.init($("#hero-field"), T, canWork)));
   const labs = $$("[data-lab]");
   whenNear($("#results"), () => import("./labs.js").then((m) => m.paperCharts(T)));
-  labs.forEach((el) => whenNear(el, () => import("./labs.js").then((m) => m.init(el, T, canWork))));
+  const loadLab = (el) => import("./labs.js").then((m) => m.init(el, T, canWork));
+  labs.forEach((el) => {
+    whenNear(el, () => loadLab(el));
+    // a click that lands before the lab has loaded still starts it
+    el.addEventListener("click", (e) => {
+      const run = e.target.closest("[data-run]");
+      if (run && !el.dataset.ready) { e.preventDefault(); loadLab(el).then(() => run.click()); }
+    });
+  });
   const calc = $("#calc-d");
   if (calc) {
     const out = $("#calc-out"), loc = T.lang === "tr" ? "tr-TR" : "en-US";

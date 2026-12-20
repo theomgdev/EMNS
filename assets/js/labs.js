@@ -7,7 +7,6 @@ const radio = (root, name) => { const c = root.querySelector(`input[name="${name
 const setRadio = (root, name, v) => { const c = root.querySelector(`input[name="${name}"][value="${v}"]`); if (c) c.checked = true; };
 const f3 = (v) => (v === null || v === undefined || !isFinite(v) ? "–" : v.toFixed(3));
 const f4 = (v) => (v === null || v === undefined || !isFinite(v) ? "–" : v.toFixed(4));
-const BASE = new URL("../", import.meta.url);
 const loc = (T) => (T.lang === "tr" ? "tr-TR" : "en-US");
 const num = (T, v) => Math.round(v).toLocaleString(loc(T));
 const fill = (s, ...a) => a.reduce((o, v, i) => o.replace(`{${i}}`, v), s);
@@ -31,7 +30,7 @@ function charted(id, draw) {
 // ------------------------------------------------------------------ paper charts
 let e1 = null, e4 = null, paperDone = false;
 async function data() {
-  if (!e1) [e1, e4] = await Promise.all([fetch(new URL("assets/data/e1.json", BASE)).then((r) => r.json()), fetch(new URL("assets/data/e4.json", BASE)).then((r) => r.json())]);
+  if (!e1) [e1, e4] = await Promise.all([fetch(new URL("../data/e1.json", import.meta.url)).then((r) => r.json()), fetch(new URL("../data/e4.json", import.meta.url)).then((r) => r.json())]);
 }
 function dotRows(host, rows, opts) {
   // rows: [{label, cls, values, mean}]
@@ -127,7 +126,8 @@ function lab1(root, T) {
     const rmin = Math.min(...res.r), rmax = Math.max(...res.r), pad = Math.max(0.01, (rmax - rmin) * 0.12);
     const groups = (fn) => { const g = { agg: [], act: [], syn: [], ghost: [] }; res.r.forEach((r, i) => { const p = fn(i, r); if (p) g[kinds[i]].push(p); }); return g; };
     charted("l1-imp", (h) => {
-      const f = frame(h, { x: { domain: [-0.16, 1], ticks: [0, 0.25, 0.5, 0.75, 1], label: L.cImpX }, y: { domain: [rmin - pad, rmax + pad], label: L.cImpY }, label: L.cImp });
+      const hasG = res.r.length > n;
+      const f = frame(h, { x: { domain: [hasG ? -0.16 : -0.03, 1], ticks: [0, 0.25, 0.5, 0.75, 1], label: L.cImpX }, y: { domain: [rmin - pad, rmax + pad], label: L.cImpY }, label: L.cImp });
       const g = groups((i, r) => (i < n ? [pct[i], r] : [-0.135 + 0.11 * ((i * 0.618) % 1), r]));
       if (res.r.length > n) { el("rect", { x: f.sx(-0.15), y: f.m.t, width: f.sx(-0.015) - f.sx(-0.15), height: f.ih, class: "band" }, f.plot); text(f, f.sx(-0.083), f.m.t + 11, L.ghostStrip, "", "middle"); }
       for (const [k, pts] of Object.entries(g)) if (pts.length) dots(f, pts, KCLS[k], 2.3, (p) => `r = ${p[1].toFixed(4)}`);
@@ -318,8 +318,9 @@ function lab4(root, T) {
 // ------------------------------------------------------------------ entry
 const inited = new WeakSet();
 export function init(root, T, canWork) {
-  if (inited.has(root)) return; inited.add(root);
+  if (inited.has(root)) return; inited.add(root); root.dataset.ready = "1";
   if (!canWork) { $(".lab-body", root).innerHTML = `<p>${T.lab.noWorker}</p>`; return; }
+  root.querySelectorAll(".chart-host.empty").forEach((h) => { h.dataset.empty = T.lab.empty; });
   const kind = root.dataset.lab;
   if (kind === "resistance") lab1(root, T);
   else if (kind === "benchmark") lab2(root, T);
