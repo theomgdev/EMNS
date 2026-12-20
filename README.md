@@ -2,6 +2,8 @@
 
 **Does mutation resistance learn what matters?** This repository is the second version of EMNS, a gradient-free network in which every parameter mutates at every step and carries a *resistance* that shrinks its own mutations. Version 1 (June 2025) claimed that resistance co-evolves to protect the important parameters. Version 2 tests that claim with exact reproduction, control groups, ablations and a bit of theory, and keeps the part of the idea that survives.
 
+🌐 **Website, with every experiment runnable in your browser:** [theomgdev.github.io/EMNS](https://theomgdev.github.io/EMNS/)
+
 📄 **Read the paper:** [`paper/EMNS.md`](paper/EMNS.md) · 🇹🇷 [Türkçe özet](README_TR.md) · 🗄️ [Version 1, archived](archive/README_v1.md) · 💬 [Discussions](https://github.com/theomgdev/EMNS/discussions)
 
 ![Resistance audit](figures/fig1_resistance_audit.png)

@@ -1,5 +1,7 @@
 # EMNS: Evrimleşebilir Modüler Sinir Sistemleri, yeniden ele alındı
 
+> 🌐 Deneylerin hepsini tarayıcında çalıştırabileceğin web sitesi: [theomgdev.github.io/EMNS/tr](https://theomgdev.github.io/EMNS/tr/)
+>
 > Bu dosya Türkçe özettir. Asıl belge İngilizce: [README.md](README.md) ve makale [paper/EMNS.md](paper/EMNS.md).
 
 EMNS, her parametrenin her adımda mutasyona uğradığı ve her parametrenin kendi mutasyonlarını küçülten bir **direnç** (resistance) değeri taşıdığı, gradyansız bir ağ. Haziran 2025'teki ilk sürüm, direncin kendiliğinden evrimleşip önemli parametreleri koruyacağını iddia ediyordu. Bu ikinci sürüm o iddiayı birebir yeniden üretim, kontrol grupları, ablasyonlar ve biraz teoriyle sınıyor, fikrin ayakta kalan kısmını da koruyor.
