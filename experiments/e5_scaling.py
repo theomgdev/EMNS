@@ -72,9 +72,9 @@ def main():
     ad = [(r["params"], r["evals_to_target"]) for r in rows if r["learner"] == "Adam" and r["evals_to_target"]]
     sa, ia = np.polyfit(np.log([p for p, _ in ad]), np.log([e for _, e in ad]), 1)
     fit = {"es_slope": slope, "es_intercept": icpt, "adam_slope": sa, "adam_intercept": ia}
-    for d in (1e4, 1e6, 1e8, 1e9):
-        fit[f"es_evals_at_{int(d):d}"] = float(np.exp(icpt) * d ** slope)
-        fit[f"adam_evals_at_{int(d):d}"] = float(np.exp(ia) * d ** sa)
+    # No extrapolation here on purpose: wider students make this target easier
+    # (over-parameterisation), so the fitted slope is not a dimension law.
+    # The clean dimension law is measured in e5b_quadratic_probe.py.
     print(fit)
     save("e5_scaling", {"rows": rows, "fit": fit, "target": "train MSE <= 5% of target variance",
                         "cap_evals": CAP})
