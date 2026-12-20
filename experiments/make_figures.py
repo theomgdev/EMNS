@@ -55,14 +55,17 @@ def fig_benchmark():
         else AQUA if m.startswith("(1+1)") else BLUE
     fig, ax = plt.subplots(figsize=(8, 4.6))
     ys = np.arange(len(rows))
-    ax.barh(ys, [r["test_mse_mean"] for r in rows], xerr=[r["test_mse_sd"] for r in rows],
-            color=[fam(r["method"]) for r in rows], height=0.62, edgecolor="white", linewidth=2,
-            error_kw=dict(ecolor=INK2, lw=1, capsize=2))
+    ax.barh(ys, [r["test_mse_mean"] for r in rows],
+            color=[fam(r["method"]) for r in rows], height=0.62, edgecolor="white", linewidth=2, alpha=0.85)
+    jr = np.random.RandomState(1)
+    for y_, r in zip(ys, rows):
+        ps = np.array(r["per_seed"])
+        ax.scatter(ps, y_ + jr.uniform(-0.18, 0.18, ps.size), s=11, color=INK, zorder=3, linewidth=0)
     ax.set_yticks(ys); ax.set_yticklabels([r["method"] for r in rows], fontsize=8.5)
-    ax.set_xlabel("test MSE on 5,000 fresh noise-free inputs (mean ± sd, 10 seeds)")
+    ax.set_xlabel("test MSE on 5,000 fresh noise-free inputs (bar = mean, dots = 10 seeds)")
     ax.grid(axis="y", visible=False)
     for y_, r in zip(ys, rows):
-        ax.text(r["test_mse_mean"] + r["test_mse_sd"] + 0.001, y_, f"{r['test_mse_mean']:.4f}",
+        ax.text(max(r["per_seed"]) + 0.0015, y_, f"mean {r['test_mse_mean']:.4f}",
                 va="center", fontsize=8, color=INK)
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=c, label=l) for c, l in
@@ -74,8 +77,8 @@ def fig_benchmark():
 def fig_ghosts():
     b = load("e2_resistance")["part_b"]
     cells = list(b.keys())
-    lab = {"post/step=0.02": "released order\nstep 0.02", "post/step=1.0": "released order\nstep 1 (paper Eq. 2)",
-           "pre/step=0.02": "self-adaptive order\nstep 0.02", "pre/step=1.0": "self-adaptive order\nstep 1"}
+    lab = {"post/step=0.02": "released\nstep 0.02", "post/step=1.0": "released\nstep 1 (Eq. 2)",
+           "pre/step=0.02": "self-adaptive\nstep 0.02", "pre/step=1.0": "self-adaptive\nstep 1"}
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
     x = np.arange(len(cells)); w = 0.26
     for k, (key, col, name) in enumerate([("r_top10_curv_mean", ORANGE, "top 10% curvature"),
