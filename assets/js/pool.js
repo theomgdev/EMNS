@@ -1,5 +1,5 @@
 // Runs each job in its own module worker, a few at a time.
-const WORKER = new URL("./worker.js?v=f97accf2bf", import.meta.url);
+const WORKER = new URL("./worker.js?v=454997c82e", import.meta.url);
 const LIMIT = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
 let active = 0;
 const queue = [];

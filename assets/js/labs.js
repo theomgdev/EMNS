@@ -1,6 +1,6 @@
 // The four labs and the charts of the paper's own numbers.
-import { frame, line, dots, el, text, responsive, fmt } from "./charts.js?v=f97accf2bf";
-import { runJob } from "./pool.js?v=f97accf2bf";
+import { frame, line, dots, el, text, responsive, fmt } from "./charts.js?v=454997c82e";
+import { runJob } from "./pool.js?v=454997c82e";
 
 const $ = (s, r = document) => r.querySelector(s);
 const radio = (root, name) => { const c = root.querySelector(`input[name="${name}"]:checked`); return c ? c.value : null; };

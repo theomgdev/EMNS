@@ -1,5 +1,5 @@
 // The live parameter field at the top of the page.
-import { liveWorker } from "./pool.js?v=f97accf2bf";
+import { liveWorker } from "./pool.js?v=454997c82e";
 
 const MAX_STEPS = 30000;
 

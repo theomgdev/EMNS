@@ -74,7 +74,7 @@ function jsonld(t) {
 
 function head({ t, title, description, canonical, base, extra = "", alt = true, type = "website" }) {
   return `<!doctype html>
-<html lang="${t.lang}">
+<html lang="${t.lang}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -85,8 +85,7 @@ function head({ t, title, description, canonical, base, extra = "", alt = true, 
 ${alt ? `<link rel="alternate" hreflang="en" href="${SITE}">
 <link rel="alternate" hreflang="tr" href="${SITE}tr/">
 <link rel="alternate" hreflang="x-default" href="${SITE}">` : ""}
-<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#13120e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="EMNS">
 <meta property="og:title" content="${esc(title.replace(/ \| Cahit Karahan$/, ""))}">
@@ -109,7 +108,7 @@ ${alt ? `<link rel="alternate" hreflang="en" href="${SITE}">
 <link rel="preload" href="${base}assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/css/site.css?v=${V}">
 <link rel="stylesheet" href="${base}assets/katex/katex.min.css" media="print" onload="this.media='all'">
-<script>(function(){try{var t=localStorage.getItem("emns-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<script>try{if(localStorage.getItem('emns-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#151513'}}catch(e){}</script>
 ${extra}
 </head>`;
 }

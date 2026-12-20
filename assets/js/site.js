@@ -6,8 +6,9 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const themeBtn = $("[data-theme-toggle]");
 if (themeBtn) themeBtn.addEventListener("click", () => {
   const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const dark = root.dataset.theme === 'dark';
   root.dataset.theme = dark ? "light" : "dark";
+  document.querySelector('meta[name=theme-color]').content = dark ? '#f8f7f2' : '#151513';
   try { localStorage.setItem("emns-theme", root.dataset.theme); } catch (e) { /* private mode */ }
   document.dispatchEvent(new CustomEvent("themechange"));
 });
@@ -48,12 +49,12 @@ const i18nEl = $("#i18n");
 const T = i18nEl ? JSON.parse(i18nEl.textContent) : null;
 const canWork = typeof Worker !== "undefined";
 
-whenNear($("#neuron-play"), () => import("./neuron.js?v=f97accf2bf").then((m) => m.init($("#neuron-play"))));
+whenNear($("#neuron-play"), () => import("./neuron.js?v=454997c82e").then((m) => m.init($("#neuron-play"))));
 if (T) {
-  whenNear($("#hero-field"), () => import("./hero.js?v=f97accf2bf").then((m) => m.init($("#hero-field"), T, canWork)));
+  whenNear($("#hero-field"), () => import("./hero.js?v=454997c82e").then((m) => m.init($("#hero-field"), T, canWork)));
   const labs = $$("[data-lab]");
-  whenNear($("#results"), () => import("./labs.js?v=f97accf2bf").then((m) => m.paperCharts(T)));
-  const loadLab = (el) => import("./labs.js?v=f97accf2bf").then((m) => m.init(el, T, canWork));
+  whenNear($("#results"), () => import("./labs.js?v=454997c82e").then((m) => m.paperCharts(T)));
+  const loadLab = (el) => import("./labs.js?v=454997c82e").then((m) => m.init(el, T, canWork));
   labs.forEach((el) => {
     whenNear(el, () => loadLab(el));
     // a click that lands before the lab has loaded still starts it
