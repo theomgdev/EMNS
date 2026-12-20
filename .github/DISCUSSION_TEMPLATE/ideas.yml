@@ -1,0 +1,27 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are most useful with a way to check them. Rough is fine; the fields below are only prompts.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How could it be tested?
+      description: What you would measure, what result you expect, and what result would show it is wrong.
+  - type: dropdown
+    id: experiment
+    attributes:
+      label: Closest existing experiment (optional)
+      options:
+        - E1 benchmark and ablations
+        - E2 resistance audit / ghost control
+        - E4 continual learning
+        - E4b anchor diagnostic
+        - E5 / E5b scaling
+        - Several / all

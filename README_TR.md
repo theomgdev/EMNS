@@ -25,3 +25,7 @@ bash reproduce.sh   # 4 çekirdekli CPU'da yaklaşık 40 dakika, GPU gerekmez
 ```
 
 Tüm sayılar `results/` altındaki JSON dosyalarından, tüm grafikler `figures/` altından gelir. İlk sürüm `archive/` klasöründe duruyor.
+
+## Sorular, fikirler, tekrar üretimler
+
+Soru sormak, fikir paylaşmak ya da kendi sonuçlarını göstermek için [Tartışmalar](https://github.com/theomgdev/EMNS/discussions) sayfası açık; Türkçe yazabilirsin. Hata bildirimleri ve makaledeki düzeltmeler [issues](https://github.com/theomgdev/EMNS/issues) kısmına. En çok neyin işe yaradığı [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.

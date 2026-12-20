@@ -1,0 +1,29 @@
+{
+  "name": "EMNS",
+  "maintainers": [
+    "theomgdev"
+  ],
+  "footer": "<sub>This first reply is automatic. Cahit reads every thread.</sub>",
+  "answerNudge": "Glad it helped, {user}! If one of the replies answered your question, you can pick it with **Mark as answer**, so it sits at the top for the next person who has the same question.",
+  "vars": {
+    "repo_url": "https://github.com/theomgdev/EMNS",
+    "readme": "https://github.com/theomgdev/EMNS#readme",
+    "readme_tr": "https://github.com/theomgdev/EMNS/blob/main/README_TR.md",
+    "discussions": "https://github.com/theomgdev/EMNS/discussions",
+    "issues": "https://github.com/theomgdev/EMNS/issues",
+    "paper": "https://github.com/theomgdev/EMNS/blob/main/paper/EMNS.md"
+  },
+  "greeting": "Hi {user}, welcome! Glad you found EMNS. The short version is the table in the [README]({readme}): what version 1 claimed, and what the controls and the ghost parameters showed. The [paper]({paper}) has the full story. Questions, doubts and better ideas are all welcome here.",
+  "turkishNote": "Türkçe yazabilirsin, cevap da Türkçe gelir. Türkçe özet: [README_TR.md]({readme_tr})",
+  "categories": {
+    "q-a": "Thanks for the question, {user}. Places that often hold the answer: [section 5]({paper}#5-does-resistance-learn-importance) on whether resistance learns importance, [section 6]({paper}#6-where-the-accuracy-comes-from) on where the accuracy comes from, and [section 10]({paper}#10-reproducibility) on reproducing each number. Raw values are in `results/*.json`, and every experiment is one CPU script under `experiments/`, so a \"what if\" can often be tried directly. When a reply solves it, please mark it as the answer.",
+    "ideas": "Thanks for the idea, {user}. Ideas go furthest here with a way to check them: what it would change in the learner, which experiment would show it, and which result would prove it wrong. [Section 9.2]({paper}#92-the-narrower-vision-that-i-think-is-worth-chasing) describes the direction that still looks worth chasing, in case yours fits there.",
+    "show-and-tell": "This is great to see, {user}, thanks for sharing. If it uses the `emns` package or one of the experiments, a link to your code or numbers lets others try it too.",
+    "reproductions": "Thank you for running it, {user}. Reproductions are the most useful thing this repository can get, whether the numbers match or not. If they are not in the post yet, please add your CPU, Python and NumPy versions, whether `python -m pytest -q` (which includes a bit-exact check against version 1) passed, and which `results/*.json` values differ. A mismatch is a finding, not a failure.",
+    "polls": "Thanks for the poll, {user}! A sentence on why the answer matters helps people vote with some thought behind it.",
+    "general": "Welcome, {user}, and thanks for starting the conversation. The [README]({readme}) and the [paper]({paper}) cover most of the background, in case they help while you wait for a reply.",
+    "default": "Welcome, {user}, and thanks for posting. The [README]({readme}) and the [paper]({paper}) cover most of the background, in case they help while you wait for a reply."
+  },
+  "firstIssue": "Thanks for your first issue here, {user}. If it is about a number or a figure, the script that made it is under `experiments/` and the raw value is in `results/`; pointing at both makes it quick to check. Open-ended questions are welcome in [Discussions]({discussions}) too.",
+  "firstPullRequest": "Thanks for your first pull request, {user}! Before review, `python -m pytest -q` should pass (it includes a bit-exact check against version 1), and if the change touches an experiment, please say which `results/*.json` files changed and why. A change that makes a claim in the paper weaker is as welcome as one that makes it stronger."
+}
