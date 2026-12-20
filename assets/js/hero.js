@@ -1,5 +1,5 @@
 // The live parameter field at the top of the page.
-import { liveWorker } from "./pool.js?v=ec42908011";
+import { liveWorker } from "./pool.js?v=f97accf2bf";
 
 const MAX_STEPS = 30000;
 
@@ -11,7 +11,7 @@ export function init(root, T, canWork) {
   const ro = Object.fromEntries(Array.from(root.querySelectorAll("[data-ro]")).map((e) => [e.dataset.ro, e]));
   const reducedNote = document.querySelector("[data-reduced]");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let worker = null, meta = null, snap = null, userPaused = reduced, visible = true, step = 0.02, layout = null, done = false;
+  let worker = null, meta = null, snap = null, userPaused = reduced, visible = false, step = 0.02, layout = null, done = false;
   if (reduced && reducedNote) reducedNote.hidden = false;
 
   const css = () => { const s = getComputedStyle(document.documentElement); return { ink: s.getPropertyValue("--ink").trim(), ghost: s.getPropertyValue("--c-ghost").trim(), muted: s.getPropertyValue("--ink-3").trim(), accent: s.getPropertyValue("--accent").trim() }; };
@@ -54,7 +54,7 @@ export function init(root, T, canWork) {
     if (!layout || !snap) return;
     const { pos, labels, R, W, H } = layout;
     ctx.clearRect(0, 0, W, H);
-    ctx.font = "10px 'Plex Mono', ui-monospace, monospace"; ctx.fillStyle = C.muted; ctx.textBaseline = "middle";
+    ctx.font = "10px 'JetBrains Mono', ui-monospace, monospace"; ctx.fillStyle = C.muted; ctx.textBaseline = "middle";
     labels.forEach(([s, y]) => ctx.fillText(s, 4, y));
     // importance as percentile among real parameters
     let pct = null;
@@ -78,7 +78,7 @@ export function init(root, T, canWork) {
   }
 
   function setPaused(p) {
-    if (worker) worker.postMessage({ type: "hero-pause", paused: p || !visible || done });
+    if (worker) worker.postMessage({ type: "hero-pause", paused: p || !visible || document.hidden || done });
     const showPaused = p || done;
     dot.classList.toggle("paused", showPaused || !visible);
     btn.textContent = showPaused ? btn.dataset.resume : btn.dataset.pause;
@@ -106,6 +106,7 @@ export function init(root, T, canWork) {
 
   btn.addEventListener("click", () => {
     if (done) { userPaused = false; start(); return; }
+    if (reducedNote) reducedNote.hidden = true;
     userPaused = !userPaused; setPaused(userPaused);
   });
   root.querySelectorAll("[data-hero-step]").forEach((b) => b.addEventListener("click", () => {
@@ -113,7 +114,7 @@ export function init(root, T, canWork) {
     step = +b.dataset.heroStep; snap = null; start();
   }));
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; setPaused(userPaused); }).observe(root);
-  document.addEventListener("visibilitychange", () => { visible = !document.hidden; setPaused(userPaused); });
+  document.addEventListener("visibilitychange", () => setPaused(userPaused));
   let rw = canvas.clientWidth;
   new ResizeObserver(() => { if (Math.abs(canvas.clientWidth - rw) > 4) { rw = canvas.clientWidth; layout = computeLayout(); draw(); } }).observe(canvas);
   start();

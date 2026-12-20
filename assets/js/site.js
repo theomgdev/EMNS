@@ -26,6 +26,8 @@ filters.forEach((b) => b.addEventListener("click", () => {
 }));
 
 // paper table of contents: highlight the section in view
+const contents = $(".toc details");
+if (contents && matchMedia("(max-width: 1099px)").matches) contents.open = false;
 const tocLinks = $$(".toc a");
 if (tocLinks.length && "IntersectionObserver" in window) {
   const map = new Map(tocLinks.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
@@ -46,12 +48,12 @@ const i18nEl = $("#i18n");
 const T = i18nEl ? JSON.parse(i18nEl.textContent) : null;
 const canWork = typeof Worker !== "undefined";
 
-whenNear($("#neuron-play"), () => import("./neuron.js?v=ec42908011").then((m) => m.init($("#neuron-play"))));
+whenNear($("#neuron-play"), () => import("./neuron.js?v=f97accf2bf").then((m) => m.init($("#neuron-play"))));
 if (T) {
-  whenNear($("#hero-field"), () => import("./hero.js?v=ec42908011").then((m) => m.init($("#hero-field"), T, canWork)));
+  whenNear($("#hero-field"), () => import("./hero.js?v=f97accf2bf").then((m) => m.init($("#hero-field"), T, canWork)));
   const labs = $$("[data-lab]");
-  whenNear($("#results"), () => import("./labs.js?v=ec42908011").then((m) => m.paperCharts(T)));
-  const loadLab = (el) => import("./labs.js?v=ec42908011").then((m) => m.init(el, T, canWork));
+  whenNear($("#results"), () => import("./labs.js?v=f97accf2bf").then((m) => m.paperCharts(T)));
+  const loadLab = (el) => import("./labs.js?v=f97accf2bf").then((m) => m.init(el, T, canWork));
   labs.forEach((el) => {
     whenNear(el, () => loadLab(el));
     // a click that lands before the lab has loaded still starts it

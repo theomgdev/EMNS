@@ -1,3 +1,4 @@
+import { mark, loops, favicon } from "./art.mjs";
 // Builds the EMNS site into the root of the `web` branch.
 //   cd _build && npm install && node build.mjs
 // Inputs: content/*.mjs, the paper (paper/EMNS.md from the main branch, copied
@@ -35,16 +36,7 @@ function math(html) {
 
 // ------------------------------------------------------------------ assets
 function assets() {
-  const fs4 = path.join(NM, "@fontsource-variable/source-serif-4/files");
-  copy(path.join(fs4, "source-serif-4-latin-opsz-normal.woff2"), "assets/fonts/serif-latin.woff2");
-  copy(path.join(fs4, "source-serif-4-latin-ext-opsz-normal.woff2"), "assets/fonts/serif-latin-ext.woff2");
-  copy(path.join(fs4, "source-serif-4-latin-opsz-italic.woff2"), "assets/fonts/serif-latin-italic.woff2");
-  copy(path.join(fs4, "source-serif-4-latin-ext-opsz-italic.woff2"), "assets/fonts/serif-latin-ext-italic.woff2");
-  const pm = path.join(NM, "@fontsource/ibm-plex-mono/files");
-  copy(path.join(pm, "ibm-plex-mono-latin-400-normal.woff2"), "assets/fonts/mono-400.woff2");
-  copy(path.join(pm, "ibm-plex-mono-latin-ext-400-normal.woff2"), "assets/fonts/mono-ext-400.woff2");
-  copy(path.join(pm, "ibm-plex-mono-latin-600-normal.woff2"), "assets/fonts/mono-600.woff2");
-  copy(path.join(pm, "ibm-plex-mono-latin-ext-600-normal.woff2"), "assets/fonts/mono-ext-600.woff2");
+  // The local CK typefaces are committed with the site.
   // KaTeX: CSS with woff2 only
   let kcss = fs.readFileSync(path.join(NM, "katex/dist/katex.min.css"), "utf8");
   kcss = kcss.replace(/src:url\((fonts\/[^)]+\.woff2)\) format\("woff2"\)(,url\([^)]+\) format\("[^"]+"\))*/g, 'src:url($1) format("woff2")');
@@ -60,7 +52,6 @@ function assets() {
 }
 
 // ------------------------------------------------------------------ shared bits
-const ICON_RING = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="12" cy="12" r="2.6" fill="var(--accent)"/></svg>`;
 const ICON_MOON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 
 function jsonld(t) {
@@ -94,7 +85,7 @@ function head({ t, title, description, canonical, base, extra = "", alt = true, 
 ${alt ? `<link rel="alternate" hreflang="en" href="${SITE}">
 <link rel="alternate" hreflang="tr" href="${SITE}tr/">
 <link rel="alternate" hreflang="x-default" href="${SITE}">` : ""}
-<meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13120e" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="EMNS">
@@ -114,8 +105,8 @@ ${alt ? `<link rel="alternate" hreflang="en" href="${SITE}">
 <link rel="icon" href="${base}assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${base}assets/img/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="${base}sitemap.xml">
-<link rel="preload" href="${base}assets/fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${base}assets/fonts/mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/css/site.css?v=${V}">
 <link rel="stylesheet" href="${base}assets/katex/katex.min.css" media="print" onload="this.media='all'">
 <script>(function(){try{var t=localStorage.getItem("emns-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
@@ -128,21 +119,24 @@ function header(t, base, active) {
   const home = base + (t.lang === "tr" ? "tr/" : "");
   return `<a class="skip" href="#main">${n.skip}</a>
 <header class="top"><div class="top-in">
-<a class="brand" href="${home}" aria-label="EMNS home">${ICON_RING}<span>EMNS</span></a>
-<nav aria-label="Main">
-<a class="opt" href="${home}#lab-resistance">${n.lab}</a>
+<a class="brand" href="${PORTFOLIO}${t.lang === "tr" ? "tr/" : ""}" aria-label="Cahit Karahan"><svg viewBox="0 0 76 42" aria-hidden="true">${mark}</svg><span>Cahit Karahan</span></a>
+<a class="project" href="${home}">EMNS</a>
+<nav aria-label="${t.lang === "tr" ? "Ana menü" : "Main"}">
+<a class="opt" href="${home}#experiments">${n.lab}</a>
 <a class="opt" href="${home}#results">${n.results}</a>
 <a href="${base}paper/"${active === "paper" ? ' aria-current="page"' : ""}>${n.paper}</a>
 <a class="opt" href="${home}#cite">${n.cite}</a>
-<a href="${REPO}" rel="noopener" lang="en">GitHub</a>
-<a href="${base}${n.otherHref}" hreflang="${t.lang === "en" ? "tr" : "en"}" lang="${t.lang === "en" ? "tr" : "en"}">${n.other}</a>
+<a class="opt" href="${REPO}" rel="noopener" lang="en">GitHub</a>
+<a class="language" aria-label="${n.other}" href="${base}${n.otherHref}" hreflang="${t.lang === "en" ? "tr" : "en"}" lang="${t.lang === "en" ? "tr" : "en"}">${t.lang === "tr" ? "EN" : "TR"}</a>
 <button class="theme-btn" type="button" data-theme-toggle aria-label="${n.theme}" title="${n.theme}">${ICON_MOON}</button>
 </nav></div></header>`;
 }
 
 function footer(t, base) {
   const f = t.footer;
+  const tr = t.lang === "tr";
   return `<footer class="foot"><div class="wrap">
+<nav class="row related" aria-label="${tr ? "Diğer araştırmalar" : "More research"}"><a href="${PORTFOLIO}${tr ? "tr/arastirma/" : "research/"}">${tr ? "Tüm araştırmalarım" : "All my research"} ↗</a><a href="${PORTFOLIO}UTI/">UTI</a><a href="${PORTFOLIO}who-put-this-here/">Who Put This Here?</a></nav>
 <div class="row"><span>${f.made} <a href="${PORTFOLIO}">Cahit Karahan</a></span><a href="${REPO}">github.com/theomgdev/EMNS</a><a href="${REPO}/discussions">Discussions</a><a href="${REPO}/tree/web">${f.src}</a></div>
 <div class="row"><span>${f.license}</span><span>${f.privacy}</span><span>v2.0 · ${DATE}</span></div>
 </div></footer>`;
@@ -187,25 +181,50 @@ const host = (id, label, empty) => `<div class="chart-host empty" id="${id}" dat
 
 function heroSection(t, base) {
   const h = t.hero;
-  const ring = (w, fill) => `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="${fill}" stroke="var(--ink)" stroke-width="${w}"/></svg>`;
-  return `<section class="hero"><div class="wrap"><div class="hero-grid">
+  const mean = t.lang === "tr" ? "0,150" : "0.150";
+  return `<section class="hero"><div class="wrap">
+<div class="hero-grid">
 <div>
-<p class="kicker">${h.kicker}</p>
-<h1>${h.h1.replace(/(\?)$/, '<span class="q">$1</span>')}</h1>
-<div class="lede">${h.lede.map((p) => `<p>${p}</p>`).join("")}</div>
-<p class="byline">${h.by} <a href="${PORTFOLIO}" rel="author">Cahit Karahan</a> · <time datetime="${DATE}">${t.lang === "tr" ? "20 Aralık 2026" : "20 December 2026"}</time> · MIT</p>
-<div class="cta"><a class="btn solid" href="${base}paper/">${h.ctaPaper}</a><a class="btn" href="#lab-resistance">${h.ctaLab}</a><a class="btn" href="${REPO}">${h.ctaCode}</a></div>
+<p class="kicker" lang="en">${h.kicker}</p>
+<h1>${h.h1.slice(0, -1)}<span class="q">.</span></h1>
+<p class="intro">${h.intro}</p>
+<div class="cta"><a class="btn solid" href="#live">${h.ctaLab} <span aria-hidden="true">↓</span></a><a href="${base}paper/">${h.ctaPaper}</a></div>
 </div>
-<figure class="field" id="hero-field" aria-labelledby="hero-cap" style="margin:0">
+<figure class="result">
+<div class="orbits">
+<svg viewBox="0 0 544 290" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">${loops("var(--ink)", "var(--signal)")}</svg>
+<span>${mean}</span><span>${mean}</span>
+</div>
+<figcaption>
+<div class="specimens"><span>${h.active}</span><span>${h.ghosts}</span></div>
+${h.result} <a href="${base}paper/#52-a-control-group-ghost-parameters">${h.source}</a>
+</figcaption></figure>
+</div>
+<nav class="jump" id="experiments" aria-label="${h.jump}"><strong>${h.jump}</strong>
+${["resistance", "benchmark", "continual", "scaling"].map((lab,i) => `<a href="#lab-${lab}"><span>0${i+1}</span>${h.links[i]}</a>`).join("")}
+</nav>
+</div></section>`;
+}
+
+function demoSection(t) {
+  const h = t.hero;
+  const ring = (w, fill) => `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="${fill}" stroke="var(--ink)" stroke-width="${w}"/></svg>`;
+  return `<section class="sec" id="live"><div class="wrap hero-grid">
+<div>
+<p class="kicker">EMNS v2.0 · ${t.lang === "tr" ? "20 Aralık 2026" : "20 December 2026"}</p>
+<h2>${h.question}</h2>
+<p class="figcap">${h.hypothesis}</p>
+<p class="figcap" id="hero-cap">${h.caption}</p>
+<p class="note" data-reduced hidden>${h.reduced}</p>
+<div class="cta"><a href="#lab-resistance">${h.links[0]} ↓</a><a href="${REPO}">${h.ctaCode} ↗</a></div>
+</div>
+<figure class="field" id="hero-field" aria-labelledby="hero-cap">
 <div class="field-head"><span><span class="live-dot" data-live></span>${h.figTitle}</span><button class="btn small" type="button" data-hero-toggle data-pause="${h.play}" data-resume="${h.resume}">${h.play}</button></div>
 <canvas id="hero-canvas" height="300" aria-hidden="true"></canvas>
 <div class="legend-row"><span>${ring(2.6, "none")}${h.legendRing}</span><span>${ring(1, "var(--ink)")}${h.legendFill}</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="var(--c-ghost)" stroke-width="1.2" stroke-dasharray="2 2"/></svg>${h.legendGhost}</span></div>
 <div class="field-controls"><span>${h.stepLabel}</span><span class="seg"><button type="button" aria-pressed="true" data-hero-step="0.02">${h.stepReleased}</button><button type="button" aria-pressed="false" data-hero-step="1">${h.stepEq2}</button></span></div>
 <dl class="readouts" aria-live="off">${Object.entries(h.readouts).map(([k, l]) => `<div><dt>${l}</dt><dd data-ro="${k}">–</dd></div>`).join("")}</dl>
 </figure>
-</div>
-<p class="figcap" id="hero-cap">${h.caption}</p>
-<p class="note" data-reduced hidden>${h.reduced}</p>
 </div></section>`;
 }
 
@@ -263,18 +282,18 @@ ${lanes}
 function lab1Section(t) {
   const L = t.lab1;
   const inner = `<div class="presets"><span>${L.presets}</span>
-<button class="chip" type="button" data-preset="audit" aria-pressed="true">${L.p1}</button>
-<button class="chip" type="button" data-preset="ghost" aria-pressed="false">${L.p2}</button>
+<button class="chip" type="button" data-preset="audit" aria-pressed="false">${L.p1}</button>
+<button class="chip" type="button" data-preset="ghost" aria-pressed="true">${L.p2}</button>
 <button class="chip" type="button" data-preset="eq2" aria-pressed="false">${L.p3}</button>
 <button class="chip" type="button" data-preset="pre" aria-pressed="false">${L.p4}</button></div>
 <div class="controls">
 <div class="ctl">${L.order}${seg("l1-order", [["post", L.post], ["pre", L.pre]], "post")}</div>
 <div class="ctl">${L.step}${seg("l1-step", [["0.02", "0.02"], ["1", "1"]], "0.02")}</div>
-<div class="ctl">${L.init}${seg("l1-init", [["handset", L.handset], ["uniform", L.uniform]], "handset")}</div>
-<div class="ctl">${L.ghosts}${seg("l1-ghosts", [["0", "0"], ["100", "100"]], "0")}</div>
+<div class="ctl">${L.init}${seg("l1-init", [["handset", L.handset], ["uniform", L.uniform]], "uniform")}</div>
+<div class="ctl">${L.ghosts}${seg("l1-ghosts", [["0", "0"], ["100", "100"]], "100")}</div>
 <div class="ctl">${L.steps}${seg("l1-epochs", [2000, 5000, 10000].map((v) => [String(v), nf(t, v)]), "10000")}</div>
 <label class="ctl">${t.lab.seed}<input type="number" min="0" max="9999" value="0" data-seed></label>
-<label class="check"><input type="checkbox" data-early checked>${L.early}</label>
+<label class="check"><input type="checkbox" data-early>${L.early}</label>
 </div>
 ${runRow(t)}
 <div class="grid2">
@@ -288,7 +307,7 @@ ${runRow(t)}
   return `<section class="sec" id="${L.id}"><div class="wrap">
 <p class="kicker">${L.kicker}</p><h2>${L.h2}</h2><div class="prose"><p>${L.intro}</p></div>
 ${labShell(t, "resistance", inner)}
-<figure class="plate"><img src="assets/fig/fig3_ghost_control.png" width="1108" height="482" loading="lazy" alt="${t.lang === "tr" ? "Makaledeki Şekil 3: dört varyant için en önemli parametrelerin, tüm gerçek parametrelerin ve hayaletlerin direnci, ve önemle Spearman korelasyonu." : "Figure 3 of the paper: resistance of top-importance parameters, all real parameters and ghosts, and Spearman correlation with importance, for four variants."}"><figcaption>${t.lang === "tr" ? "Makaledeki Şekil 3: dört varyantın hepsinde en önemli parametreler, sıradan parametreler ve hayaletler aynı dirençte bitiyor (8 tohum)." : "Figure 3 of the paper: under all four variants the most important parameters, the ordinary ones and the ghosts end with the same resistance (8 seeds)."}</figcaption></figure>
+<figure class="plate"><img src="assets/fig/fig3_ghost_control.png" width="1108" height="482" loading="lazy" alt="${t.lang === "tr" ? "Makaledeki Şekil 3: dört varyant için en önemli parametrelerin, tüm gerçek parametrelerin ve hayaletlerin direnci, ve önemle Spearman korelasyonu." : "Figure 3 of the paper: resistance of top-importance parameters, all real parameters and ghosts, and Spearman correlation with importance, for four variants."}"><figcaption>${t.lang === "tr" ? "Makaledeki Şekil 3: dört varyantın hepsinde en önemli parametreler, sıradan parametreler ve hayaletler benzer dirençlerle bitiriyor (8 tohum)." : "Figure 3 of the paper: under all four variants the most important parameters, the ordinary ones and the ghosts end with similar resistance (8 seeds)."}</figcaption></figure>
 </div></section>`;
 }
 
@@ -433,7 +452,7 @@ function i18nJSON(t) {
 function indexPage(t) {
   const base = t.lang === "tr" ? "../" : "";
   const canonical = SITE + (t.lang === "tr" ? "tr/" : "");
-  const body = math([heroSection(t, base), summarySection(t), howSection(t), lab1Section(t), lab2Section(t), lab3Section(t), lab4Section(t), claimsSection(t), nextSection(t), faqSection(t), reproSection(t), citeSection(t)].join("\n"));
+  const body = math([heroSection(t, base), demoSection(t), summarySection(t), howSection(t), lab1Section(t), lab2Section(t), lab3Section(t), lab4Section(t), claimsSection(t), nextSection(t), faqSection(t), reproSection(t), citeSection(t)].join("\n"));
   let html = `${head({ t, title: t.title, description: t.description, canonical, base, extra: jsonld(t) })}
 <body>
 ${header(t, base, "home")}
@@ -504,7 +523,7 @@ ${header(t, "../", "paper")}
 <main id="main" class="wrap">
 <div class="paper-grid">
 <aside class="toc"><details open><summary class="toc-title">Contents</summary><nav aria-label="Contents"><ol>${toc.map(([lv, id, s]) => `<li class="l${lv}"><a href="#${id}">${esc(s)}</a></li>`).join("")}</ol></nav></details></aside>
-<article class="paper">
+<article class="paper" id="article">
 ${html.replace(/^([\s\S]*?<\/h3>)/, `$1<div class="paper-meta"><span><a href="${PORTFOLIO}" rel="author">Cahit Karahan</a></span><span>Version 2.0 · <time datetime="${DATE}">20 December 2026</time></span><a href="${REPO}/blob/main/paper/EMNS.md">Markdown source</a><a href="../#cite">Cite</a><a href="../#lab-resistance">Interactive lab</a><a href="${REPO}/blob/main/archive/README_v1.md">Version 1 (2025)</a></div>`)}
 </article>
 </div>
@@ -568,5 +587,5 @@ write("404.html", notFound());
 write("sitemap.xml", sitemap());
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 write(".nojekyll", "");
-write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1d1b17"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#f4f1e9" stroke-width="4.2"/><circle cx="16" cy="16" r="3" fill="#ef7a45"/></svg>\n`);
+write("favicon.svg", favicon);
 console.log("built", UPDATED, "refs", refs.length);
