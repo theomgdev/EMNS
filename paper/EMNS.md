@@ -193,11 +193,11 @@ If resistance does not do the work, what does? I scored everything on the same d
 
 Four things stand out.
 
-**The mean hides a bimodal story.** In 8 of 10 seeds the released EMNS lands between 0.008 and 0.012, better than linear regression. In the other 2 it stops at 0.069, which is the error of predicting the mean: the network outputs a near-constant function and the patience rule ends the run before it escapes. Running the full budget fixes this in all 10 seeds (Wilcoxon signed-rank, p = 0.008).
+**The mean hides a bimodal story.** In 8 of 10 seeds the released EMNS lands between 0.008 and 0.012, better than linear regression. In the other 2 it stops at 0.069, which is the error of predicting the mean: the network outputs a near-constant function and the patience rule ends the run before it escapes. Running the full budget removes both stalls and improves 8 of 10 seeds (Wilcoxon signed-rank, p = 0.008).
 
 **Resistance contributes nothing measurable.** Freezing all resistances at their initial values changes nothing (better in 4 of 10 seeds, p = 1.0).
 
-**The evolvable bases hurt.** Freezing the eight extra aggregation and activation coefficients, so that every neuron stays a plain tanh unit, makes the network better in all 10 seeds (p = 0.004). Each extra basis adds parameters that a one-bit-per-step learner has to search through, and the multiplicative couplings ($g\cdot w$, coefficients times whole sums) make the landscape rougher.
+**The evolvable bases hurt.** Freezing the eight extra aggregation and activation coefficients, so that every neuron stays a plain tanh unit, makes the network better in 9 of 10 seeds (p = 0.004). Each extra basis adds parameters that a one-bit-per-step learner has to search through, and the multiplicative couplings ($g\cdot w$, coefficients times whole sums) make the landscape rougher.
 
 **A plain ES on a plain network is the best gradient-free learner here**, with an error ten times smaller than the released EMNS and level with Adam. Adam needed roughly a tenth of the evaluations.
 
@@ -296,7 +296,7 @@ The original paper called EMNS linear in time and highly parallelisable. Both ar
 | 7 | Mutation rate adapts to a stable low value | **Holds, trivially**: it reaches the clip floor 0.001 | §4.1 |
 | 8 | Modularity emerges through resistance clustering | **Not supported**: resistance does not move enough to cluster | §5 |
 | 9 | Linear time, highly parallel | **Changed**: per evaluation yes, but evaluations grow as 15.3·d | §8 |
-| 10 | Evolvable aggregation and activation add power | **Refuted on the demo task**: removing them helps in 10/10 seeds | §6 |
+| 10 | Evolvable aggregation and activation add power | **Refuted on the demo task**: removing them helps in 9/10 seeds | §6 |
 | 11 | 82.5% classification accuracy | **Not re-tested** (archived code still runs) | |
 | 12 | Comparative scores (EMNS 8.6/10) | **Withdrawn**: never measured | §4.2 |
 | 13 | Biological plausibility, hardware efficiency, BCI and quantum applications | **Out of scope**: no evidence either way in this work | |
