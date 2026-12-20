@@ -1,6 +1,6 @@
 // One job per worker. The page sends {type, ...params}; the worker answers with
 // {kind: "progress", ...} messages and finally {kind: "done", ...}.
-import * as E from "./emns-core.js?v=09654a0a19";
+import * as E from "./emns-core.js?v=ec42908011";
 
 const post = (m, transfer) => self.postMessage(m, transfer || []);
 const nowMs = () => performance.now();
