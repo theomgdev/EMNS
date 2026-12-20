@@ -1,6 +1,6 @@
 // The four labs and the charts of the paper's own numbers.
-import { frame, line, dots, el, text, responsive, fmt } from "./charts.js?v=8cd2c33d7f";
-import { runJob } from "./pool.js?v=8cd2c33d7f";
+import { frame, line, dots, el, text, responsive, fmt } from "./charts.js?v=c50db1f730";
+import { runJob } from "./pool.js?v=c50db1f730";
 
 const $ = (s, r = document) => r.querySelector(s);
 const radio = (root, name) => { const c = root.querySelector(`input[name="${name}"]:checked`); return c ? c.value : null; };
@@ -115,7 +115,7 @@ function lab1(root, T) {
       const res = await job.promise; job = null;
       curve = res.curve; stepsDone = res.epochs; lossChart.redraw();
       showAudit(res); R.busy(false);
-      R.say(res.stoppedAt !== null ? `${num(T, res.epochs)} · early stop` : num(T, res.epochs));
+      R.say(res.stoppedAt !== null ? `${num(T, res.epochs)} · ${T.lab.earlyStop}` : num(T, res.epochs));
     } catch (e) { job = null; R.busy(false); if (e.message !== "cancelled") R.say(T.lab.err + " " + e.message); }
   });
   function showAudit(res) {
@@ -187,13 +187,13 @@ function lab2(root, T) {
   let jobs = [], state = {}, budget = 10000, curveChart = null, sliceChart = null;
   const drawCurve = (h) => {
     const f = frame(h, { x: { domain: [30, budget], log: true, label: L.cCurveX }, y: { domain: [0.0015, 0.15], log: true, label: L.cCurveY, ticks: [0.002, 0.005, 0.01, 0.02, 0.05, 0.1] }, label: L.cCurve });
-    for (const k of keys) if (state[k] && state[k].curve) line(f, state[k].curve, L2_CLS[k]);
+    for (const k of keys) if (state[k] && state[k].curve) line(f, state[k].curve, L2_CLS[k] + (k === "emns-full" ? " dashed" : ""));
   };
   const drawSlice = (h) => {
     const f = frame(h, { x: { domain: [-3, 3], label: L.cSliceX }, y: { domain: [-0.6, 0.6], label: L.cSliceY }, label: L.cSlice });
     const any = keys.find((k) => state[k] && state[k].res);
     if (any) line(f, state[any].res.xs.map((x, i) => [x, state[any].res.target[i]]), "k-ink2 dashed", { "stroke-width": 2 });
-    for (const k of keys) if (state[k] && state[k].res) line(f, state[k].res.xs.map((x, i) => [x, state[k].res.pred[i]]), L2_CLS[k]);
+    for (const k of keys) if (state[k] && state[k].res) line(f, state[k].res.xs.map((x, i) => [x, state[k].res.pred[i]]), L2_CLS[k] + (k === "emns-full" ? " dashed" : ""));
   };
   R.btn.addEventListener("click", async () => {
     if (jobs.length) { jobs.forEach((j) => j.cancel()); jobs = []; R.busy(false); return; }
@@ -306,7 +306,7 @@ function lab4(root, T) {
         const xs = ok.map((p) => Math.log(p.d)), ys = ok.map((p) => Math.log(p.evals));
         const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
         const slope = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / xs.reduce((a, x) => a + (x - mx) ** 2, 0);
-        R.say(`log-log slope ${slope.toFixed(2)} (paper 0.98)`);
+        R.say(fill(T.lab4.slope, slope.toFixed(2)));
       } else R.say("");
     }
   });

@@ -1,5 +1,5 @@
 // The activation playground: y = clip(b1 tanh a + b2 sigmoid a + b3 relu a + b4 a sigmoid a + b5 a).
-import { frame, line, el, responsive } from "./charts.js?v=8cd2c33d7f";
+import { frame, line, el, responsive } from "./charts.js?v=c50db1f730";
 
 export function init(root) {
   const sliders = Array.from(root.querySelectorAll("[data-beta]"));

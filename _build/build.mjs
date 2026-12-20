@@ -134,7 +134,7 @@ function header(t, base, active) {
 <a class="opt" href="${home}#results">${n.results}</a>
 <a href="${base}paper/"${active === "paper" ? ' aria-current="page"' : ""}>${n.paper}</a>
 <a class="opt" href="${home}#cite">${n.cite}</a>
-<a href="${REPO}" rel="noopener">GitHub</a>
+<a href="${REPO}" rel="noopener" lang="en">GitHub</a>
 <a href="${base}${n.otherHref}" hreflang="${t.lang === "en" ? "tr" : "en"}" lang="${t.lang === "en" ? "tr" : "en"}">${n.other}</a>
 <button class="theme-btn" type="button" data-theme-toggle aria-label="${n.theme}" title="${n.theme}">${ICON_MOON}</button>
 </nav></div></header>`;
@@ -175,6 +175,7 @@ const BIBTEX = `@misc{karahan2026emns,
 const PLAIN = "Karahan, C. (2026). Does mutation resistance learn what matters? Evolvable Modular Neural Systems, revisited (Version 2.0). https://theomgdev.github.io/EMNS/";
 
 // ------------------------------------------------------------------ index sections
+const nf = (t, n) => n.toLocaleString(t.lang === "tr" ? "tr-TR" : "en-US");
 function seg(name, opts, checked) {
   return `<span class="seg" role="radiogroup">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}"${String(v) === String(checked) ? " checked" : ""}><span>${l}</span></label>`).join("")}</span>`;
 }
@@ -271,7 +272,7 @@ function lab1Section(t) {
 <div class="ctl">${L.step}${seg("l1-step", [["0.02", "0.02"], ["1", "1"]], "0.02")}</div>
 <div class="ctl">${L.init}${seg("l1-init", [["handset", L.handset], ["uniform", L.uniform]], "handset")}</div>
 <div class="ctl">${L.ghosts}${seg("l1-ghosts", [["0", "0"], ["100", "100"]], "0")}</div>
-<div class="ctl">${L.steps}${seg("l1-epochs", [["2000", "2,000"], ["5000", "5,000"], ["10000", "10,000"]], "10000")}</div>
+<div class="ctl">${L.steps}${seg("l1-epochs", [2000, 5000, 10000].map((v) => [String(v), nf(t, v)]), "10000")}</div>
 <label class="ctl">${t.lab.seed}<input type="number" min="0" max="9999" value="0" data-seed></label>
 <label class="check"><input type="checkbox" data-early checked>${L.early}</label>
 </div>
@@ -287,7 +288,7 @@ ${runRow(t)}
   return `<section class="sec" id="${L.id}"><div class="wrap">
 <p class="kicker">${L.kicker}</p><h2>${L.h2}</h2><div class="prose"><p>${L.intro}</p></div>
 ${labShell(t, "resistance", inner)}
-<figure class="plate"><img src="assets/fig/fig3_ghost_control.png" width="1108" height="482" loading="lazy" alt="Figure 3 of the paper: resistance of top-importance parameters, all real parameters and ghosts, and Spearman correlation with importance, for four variants."><figcaption>${t.lang === "tr" ? "Paperdaki Şekil 3: dört varyantın hepsinde en önemli parametreler, sıradan parametreler ve hayaletler aynı dirençte bitiyor (8 tohum)." : "Figure 3 of the paper: under all four variants the most important parameters, the ordinary ones and the ghosts end with the same resistance (8 seeds)."}</figcaption></figure>
+<figure class="plate"><img src="assets/fig/fig3_ghost_control.png" width="1108" height="482" loading="lazy" alt="${t.lang === "tr" ? "Makaledeki Şekil 3: dört varyant için en önemli parametrelerin, tüm gerçek parametrelerin ve hayaletlerin direnci, ve önemle Spearman korelasyonu." : "Figure 3 of the paper: resistance of top-importance parameters, all real parameters and ghosts, and Spearman correlation with importance, for four variants."}"><figcaption>${t.lang === "tr" ? "Makaledeki Şekil 3: dört varyantın hepsinde en önemli parametreler, sıradan parametreler ve hayaletler aynı dirençte bitiyor (8 tohum)." : "Figure 3 of the paper: under all four variants the most important parameters, the ordinary ones and the ghosts end with the same resistance (8 seeds)."}</figcaption></figure>
 </div></section>`;
 }
 
@@ -296,9 +297,9 @@ function lab2Section(t) {
   const meth = Object.entries(L.methods);
   const inner = `<h3 style="margin-top:0">${L.raceH}</h3><p style="font-size:0.98rem;color:var(--ink-2)">${L.raceP}</p>
 <div class="controls"><label class="ctl">${t.lab.seed}<input type="number" min="0" max="9999" value="0" data-seed></label>
-<div class="ctl">${L.budget}${seg("l2-budget", [["2000", "2,000"], ["5000", "5,000"], ["10000", "10,000"]], "10000")}</div></div>
+<div class="ctl">${L.budget}${seg("l2-budget", [2000, 5000, 10000].map((v) => [String(v), nf(t, v)]), "10000")}</div></div>
 ${runRow(t)}
-<div class="legend">${meth.map(([k, l]) => `<span><i class="sw c-sw-${colorOf(k)}"></i>${l}</span>`).join("")}<span><i class="sw line c-sw-ink2"></i>${L.target}</span></div>
+<div class="legend">${meth.map(([k, l]) => `<span><i class="sw line${k === "emns-full" ? " dash" : ""} c-sw-${colorOf(k)}"></i>${l}</span>`).join("")}<span><i class="sw line dash c-sw-ink2"></i>${L.target}</span></div>
 <div class="grid2" style="margin-top:0.6rem">
 <div class="panel"><h4>${L.cCurve}</h4>${host("l2-curve", L.cCurve, "")}</div>
 <div class="panel"><h4>${L.cSlice}</h4>${host("l2-slice", L.cSlice, "")}</div>
@@ -320,12 +321,13 @@ function colorOf(k) {
 function lab3Section(t) {
   const L = t.lab3;
   const inner = `<div class="controls"><label class="ctl">${t.lab.seed}<input type="number" min="0" max="9999" value="0" data-seed></label>
-<div class="ctl">${L.perTask}${seg("l3-epochs", [["3000", L.quick], ["6000", L.paperSize]], "3000")}</div></div>
+<div class="ctl">${L.perTask}${seg("l3-epochs", [["3000", L.quick], ["6000", L.paperSize]], "6000")}</div></div>
 ${runRow(t)}
 <div class="legend" id="l3-legend">${Object.entries(L.methods).map(([k, [n]]) => `<span><i class="sw line c-sw-${colorOf(k)}"></i>${n}</span>`).join("")}<span><i class="sw line c-sw-ink2"></i>${L.afterA}</span></div>
 <div class="panel" style="margin-top:0.6rem"><h4>${L.cSlice}</h4>${host("l3-slice", L.cSlice, "")}</div>
 <div class="table-wrap"><table id="l3-table"><thead><tr>${L.th.map((h, i) => `<th${i ? ' class="num"' : ""}>${h}</th>`).join("")}</tr></thead><tbody></tbody></table></div>
-<p class="note" id="l3-extra"></p>`;
+<p class="note" id="l3-extra"></p>
+<p class="note">${L.oneSeed}</p>`;
   return `<section class="sec" id="${L.id}"><div class="wrap">
 <p class="kicker">${L.kicker}</p><h2>${L.h2}</h2><div class="prose"><p>${L.intro}</p>
 <h3>${L.methodsH}</h3><div class="table-wrap"><table><tbody>${Object.entries(L.methods).map(([k, [n, d]]) => `<tr><td style="white-space:nowrap"><i class="sw c-sw-${colorOf(k)}" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:0.45rem"></i><strong>${n}</strong></td><td style="color:var(--ink-2)">${d}</td></tr>`).join("")}</tbody></table></div></div>
@@ -338,7 +340,7 @@ ${host("l3-paper", L.paperH, "")}
 function lab4Section(t) {
   const L = t.lab4;
   const dims = [10, 30, 100, 300, 1000, 3000, 10000];
-  const inner = `<div class="controls"><div class="ctl">${L.dims}<span style="display:flex;flex-wrap:wrap;gap:0.3rem 0.8rem">${dims.map((d) => `<label class="check"><input type="checkbox" value="${d}" data-dim${d < 10000 ? " checked" : ""}>${d.toLocaleString("en-US")}</label>`).join("")}</span></div>
+  const inner = `<div class="controls"><div class="ctl">${L.dims}<span style="display:flex;flex-wrap:wrap;gap:0.3rem 0.8rem">${dims.map((d) => `<label class="check"><input type="checkbox" value="${d}" data-dim${d < 10000 ? " checked" : ""}>${nf(t, d)}</label>`).join("")}</span></div>
 <label class="ctl">${t.lab.seed}<input type="number" min="0" max="9999" value="0" data-seed></label></div>
 <p class="note" style="margin-top:-0.4rem">${L.big}</p>
 ${runRow(t)}
