@@ -46,12 +46,12 @@ const i18nEl = $("#i18n");
 const T = i18nEl ? JSON.parse(i18nEl.textContent) : null;
 const canWork = typeof Worker !== "undefined";
 
-whenNear($("#neuron-play"), () => import("./neuron.js?v=c50db1f730").then((m) => m.init($("#neuron-play"))));
+whenNear($("#neuron-play"), () => import("./neuron.js?v=09654a0a19").then((m) => m.init($("#neuron-play"))));
 if (T) {
-  whenNear($("#hero-field"), () => import("./hero.js?v=c50db1f730").then((m) => m.init($("#hero-field"), T, canWork)));
+  whenNear($("#hero-field"), () => import("./hero.js?v=09654a0a19").then((m) => m.init($("#hero-field"), T, canWork)));
   const labs = $$("[data-lab]");
-  whenNear($("#results"), () => import("./labs.js?v=c50db1f730").then((m) => m.paperCharts(T)));
-  const loadLab = (el) => import("./labs.js?v=c50db1f730").then((m) => m.init(el, T, canWork));
+  whenNear($("#results"), () => import("./labs.js?v=09654a0a19").then((m) => m.paperCharts(T)));
+  const loadLab = (el) => import("./labs.js?v=09654a0a19").then((m) => m.init(el, T, canWork));
   labs.forEach((el) => {
     whenNear(el, () => loadLab(el));
     // a click that lands before the lab has loaded still starts it
