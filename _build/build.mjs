@@ -116,7 +116,7 @@ ${alt ? `<link rel="alternate" hreflang="en" href="${SITE}">
 <link rel="sitemap" type="application/xml" href="${base}sitemap.xml">
 <link rel="preload" href="${base}assets/fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${base}assets/css/site.css?v=${UPDATED}">
+<link rel="stylesheet" href="${base}assets/css/site.css?v=${V}">
 <link rel="stylesheet" href="${base}assets/katex/katex.min.css" media="print" onload="this.media='all'">
 <script>(function(){try{var t=localStorage.getItem("emns-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 ${extra}
@@ -440,7 +440,7 @@ ${body}
 </main>
 ${footer(t, base)}
 ${i18nJSON(t)}
-<script type="module" src="${base}assets/js/site.js?v=${UPDATED}"></script>
+<script type="module" src="${base}assets/js/site.js?v=${V}"></script>
 </body></html>`;
   if (base) html = html.replace(/(src|href)="(assets\/|paper\/)/g, `$1="${base}$2`);
   return html;
@@ -508,7 +508,7 @@ ${html.replace(/^([\s\S]*?<\/h3>)/, `$1<div class="paper-meta"><span><a href="${
 </div>
 </main>
 ${footer(t, "../")}
-<script type="module" src="../assets/js/site.js?v=${UPDATED}"></script>
+<script type="module" src="../assets/js/site.js?v=${V}"></script>
 </body></html>`;
   return page;
 }
@@ -519,7 +519,7 @@ function notFound() {
   return `${head({ t, title: "Page not found | EMNS", description: en.description, canonical: SITE, base: "/EMNS/", alt: false }).replace("<head>", '<head>\n<meta name="robots" content="noindex">')}
 <body>${header(t, "/EMNS/", "")}
 <main id="main" class="wrap nf"><div class="big">404</div><h1>${t.notFound.title}</h1><p>${t.notFound.p}</p><p><a class="btn solid" href="/EMNS/">${t.notFound.home}</a> <a class="btn" href="/EMNS/tr/">Türkçe</a></p></main>
-<script type="module" src="/EMNS/assets/js/site.js?v=${UPDATED}"></script></body></html>`;
+<script type="module" src="/EMNS/assets/js/site.js?v=${V}"></script></body></html>`;
 }
 function sitemap() {
   const u = (loc, alt, pri) => `  <url><loc>${loc}</loc><lastmod>${UPDATED}</lastmod><priority>${pri}</priority>${alt ? `
@@ -535,8 +535,29 @@ ${u(SITE + "paper/", false, "0.9")}
 `;
 }
 
+// ------------------------------------------------------------------ cache busting
+// Every module import gets ?v=<hash of all JS and CSS>, so a new deploy never
+// mixes old and new modules from the browser cache.
+import { createHash } from "node:crypto";
+function versionAssets() {
+  const jsDir = path.join(ROOT, "assets/js");
+  const files = fs.readdirSync(jsDir).filter((f) => f.endsWith(".js")).sort();
+  const clean = (s) => s.replace(/(\.js)\?v=[0-9a-f]+/g, "$1");
+  const h = createHash("sha1");
+  for (const f of files) h.update(clean(fs.readFileSync(path.join(jsDir, f), "utf8")));
+  h.update(fs.readFileSync(path.join(ROOT, "assets/css/site.css")));
+  const v = h.digest("hex").slice(0, 10);
+  for (const f of files) {
+    const p = path.join(jsDir, f);
+    const s = clean(fs.readFileSync(p, "utf8")).replace(/(["'])(\.\/[a-z-]+\.js)\1/g, `$1$2?v=${v}$1`);
+    fs.writeFileSync(p, s);
+  }
+  return v;
+}
+
 // ------------------------------------------------------------------ go
 assets();
+const V = versionAssets();
 const paper = paperPage();
 write("paper/index.html", paper);
 write("index.html", indexPage(en));
