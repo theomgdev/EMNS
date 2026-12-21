@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://theomgdev.github.io/EMNS/sitemap.xml
+Sitemap: https://emns.cahitkarahan.com/sitemap.xml

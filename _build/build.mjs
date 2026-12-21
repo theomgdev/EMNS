@@ -15,11 +15,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const SRC = path.join(HERE, "src");
 const NM = path.join(HERE, "node_modules");
-const SITE = "https://theomgdev.github.io/EMNS/";
+const SITE = "https://emns.cahitkarahan.com/";
 const REPO = "https://github.com/theomgdev/EMNS";
-const PORTFOLIO = "https://theomgdev.github.io/";
+const PORTFOLIO = "https://cahitkarahan.com/";
 const DATE = "2026-12-20";
-const UPDATED = new Date().toISOString().slice(0, 10);
+const UPDATED = '2026-12-21';
 const write = (rel, s) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
 const copy = (from, rel) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.copyFileSync(from, p); };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -162,10 +162,10 @@ const BIBTEX = `@misc{karahan2026emns,
   month        = dec,
   version      = {2.0},
   howpublished = {\\url{https://github.com/theomgdev/EMNS}},
-  url          = {https://theomgdev.github.io/EMNS/},
+  url          = {https://emns.cahitkarahan.com/},
   note         = {Code, data and interactive experiments at the URL}
 }`;
-const PLAIN = "Karahan, C. (2026). Does mutation resistance learn what matters? Evolvable Modular Neural Systems, revisited (Version 2.0). https://theomgdev.github.io/EMNS/";
+const PLAIN = "Karahan, C. (2026). Does mutation resistance learn what matters? Evolvable Modular Neural Systems, revisited (Version 2.0). https://emns.cahitkarahan.com/";
 
 // ------------------------------------------------------------------ index sections
 const nf = (t, n) => n.toLocaleString(t.lang === "tr" ? "tr-TR" : "en-US");
@@ -536,10 +536,10 @@ ${footer(t, "../")}
 // ------------------------------------------------------------------ misc pages
 function notFound() {
   const t = en;
-  return `${head({ t, title: "Page not found | EMNS", description: en.description, canonical: SITE, base: "/EMNS/", alt: false }).replace("<head>", '<head>\n<meta name="robots" content="noindex">')}
-<body>${header(t, "/EMNS/", "")}
-<main id="main" class="wrap nf"><div class="big">404</div><h1>${t.notFound.title}</h1><p>${t.notFound.p}</p><p><a class="btn solid" href="/EMNS/">${t.notFound.home}</a> <a class="btn" href="/EMNS/tr/">Türkçe</a></p></main>
-<script type="module" src="/EMNS/assets/js/site.js?v=${V}"></script></body></html>`;
+  return `${head({ t, title: "Page not found | EMNS", description: en.description, canonical: SITE, base: "/", alt: false }).replace("<head>", '<head>\n<meta name="robots" content="noindex">')}
+<body>${header(t, "/", "")}
+<main id="main" class="wrap nf"><div class="big">404</div><h1>${t.notFound.title}</h1><p>${t.notFound.p}</p><p><a class="btn solid" href="/">${t.notFound.home}</a> <a class="btn" href="/tr/">Türkçe</a></p></main>
+<script type="module" src="/assets/js/site.js?v=${V}"></script></body></html>`;
 }
 function sitemap() {
   const u = (loc, alt, pri) => `  <url><loc>${loc}</loc><lastmod>${UPDATED}</lastmod><priority>${pri}</priority>${alt ? `

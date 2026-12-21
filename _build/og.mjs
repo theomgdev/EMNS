@@ -34,7 +34,7 @@ ${loops("#191916", "#ff4a12")}
 </g></g>
 <path d="M60 528 H1140" stroke="#bbbab1"/>
 <g font-size="23" stroke="#191916" stroke-width="0.5">
-<text x="60" y="580">theomgdev.github.io/EMNS</text>
+<text x="60" y="580">emns.cahitkarahan.com</text>
 <text x="1140" y="580" text-anchor="end">Mean mutation resistance after 10,000 steps</text>
 </g></g></svg>`;
 render(og, 1200, "assets/img/og.png");

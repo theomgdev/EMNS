@@ -1,7 +1,7 @@
 # EMNS website (`web` branch)
 
 This branch holds only the website for **EMNS: Does Mutation Resistance Learn What Matters?**
-It is served by GitHub Pages at **https://theomgdev.github.io/EMNS/**.
+It is served by GitHub Pages at **https://emns.cahitkarahan.com/**.
 
 The paper, the library and the experiments live on [`main`](https://github.com/theomgdev/EMNS/tree/main).
 
