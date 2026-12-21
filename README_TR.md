@@ -1,6 +1,6 @@
 # EMNS: Evrimleşebilir Modüler Sinir Sistemleri, yeniden ele alındı
 
-> 🌐 Deneylerin hepsini tarayıcında çalıştırabileceğin web sitesi: [theomgdev.github.io/EMNS/tr](https://theomgdev.github.io/EMNS/tr/)
+> 🌐 Deneylerin hepsini tarayıcında çalıştırabileceğin web sitesi: [emns.cahitkarahan.com/tr](https://emns.cahitkarahan.com/tr/)
 >
 > Bu dosya Türkçe özettir. Asıl belge İngilizce: [README.md](README.md) ve makale [paper/EMNS.md](paper/EMNS.md).
 
